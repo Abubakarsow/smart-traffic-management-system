@@ -1,0 +1,10 @@
+{
+  "ext": "ts,json",
+  "watch": ["src"],
+  "ignore": ["src/**/*.spec.ts", "dist"],
+  "exec": "npx ts-node",
+  "args": "--project tsconfig.json src/index.ts",
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

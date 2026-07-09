@@ -1,0 +1,9 @@
+{
+  "name": "signal-optimizer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "$env:GOCACHE=\"$(Get-Location)\\.cache\"; go run main.go",
+    "build": "go build -o signal-optimizer"
+  }
+}

@@ -1,0 +1,109 @@
+services:
+  # --------------------------------------------------------
+  # PostgreSQL with TimescaleDB Extension
+  # --------------------------------------------------------
+  timescaledb:
+    image: timescale/timescaledb:latest-pg15
+    container_name: stms-timescaledb
+    environment:
+      POSTGRES_USER: stms_admin
+      POSTGRES_PASSWORD: stms_password
+      POSTGRES_DB: stms_core
+    ports:
+      - "5432:5432"
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stms_admin -d stms_core"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --------------------------------------------------------
+  # Redis for Caching and Live Tracking
+  # --------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: stms-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # --------------------------------------------------------
+  # Apache Kafka (Confluent)
+  # --------------------------------------------------------
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: stms-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: stms-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+
+  # --------------------------------------------------------
+  # Kafka UI for Management
+  # --------------------------------------------------------
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: stms-kafka-ui
+    ports:
+      - "8080:8080"
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=stms-local
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092
+    depends_on:
+      - kafka
+
+  # --------------------------------------------------------
+  # IoT Device Manager - Real Device Integration
+  # --------------------------------------------------------
+  iot-manager:
+    build:
+      context: ./services/iot-manager
+      dockerfile: Dockerfile
+    container_name: stms-iot-manager
+    ports:
+      - "3006:3006"
+      - "14550:14550/udp"  # MAVLink port for drones
+    environment:
+      PORT: 3006
+      KAFKA_BROKERS: kafka:29092
+      DATABASE_URL: postgresql://stms_admin:stms_password@timescaledb:5432/stms_core
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - kafka
+      - timescaledb
+      - redis
+    restart: unless-stopped
+    networks:
+      - stms-network
+
+networks:
+  stms-network:
+    driver: bridge
+
+volumes:
+  timescaledb_data:
+  redis_data:
+  kafka_data:
+  zookeeper_data:

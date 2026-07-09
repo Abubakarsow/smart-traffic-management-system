@@ -1,0 +1,23 @@
+{
+  "name": "stms-enterprise",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --concurrency 20",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "ts-node": "^10.9.2",
+    "turbo": "latest",
+    "typescript": "^5.0.0"
+  },
+  "packageManager": "npm@10.2.4"
+}

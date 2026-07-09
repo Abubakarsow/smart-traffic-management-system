@@ -1,0 +1,128 @@
+{
+  "devices": [
+    {
+      "id": "drn-001",
+      "name": "Alpha UAV - Manhattan",
+      "type": "drone",
+      "protocol": "mavlink",
+      "connection": {
+        "mavlinkPort": 14550,
+        "vehicleId": 1
+      },
+      "metadata": {
+        "coordinates": [40.7128, -74.006],
+        "coverage": 400,
+        "manufacturer": "DJI",
+        "model": "Matrice 300 RTK",
+        "firmwareVersion": "v1.2.3",
+        "installDate": "2026-01-15",
+        "location": "Manhattan Police Aviation Unit"
+      },
+      "enabled": true
+    },
+    {
+      "id": "cam-101",
+      "name": "Times Square CCTV",
+      "type": "cctv",
+      "protocol": "rtsp",
+      "connection": {
+        "rtspUrl": "rtsp://admin:password@10.0.1.101:554/stream1",
+        "endpoint": "http://10.0.1.101/onvif/device_service",
+        "username": "admin",
+        "password": "password"
+      },
+      "metadata": {
+        "coordinates": [40.758, -73.9855],
+        "manufacturer": "Axis Communications",
+        "model": "P1455-LE",
+        "firmwareVersion": "10.12.0",
+        "installDate": "2025-11-20",
+        "location": "Times Square North"
+      },
+      "enabled": true
+    },
+    {
+      "id": "sen-201",
+      "name": "Midtown Traffic Sensor",
+      "type": "sensor",
+      "protocol": "mqtt",
+      "connection": {
+        "broker": "mqtt://mqtt.traffic.nyc:1883",
+        "topic": "sensors/midtown/sen-201",
+        "username": "sensor_client",
+        "password": "sensor_pass"
+      },
+      "metadata": {
+        "coordinates": [40.7549, -73.984],
+        "coverage": 200,
+        "manufacturer": "Wavetronix",
+        "model": "SmartSensor Matrix",
+        "installDate": "2025-08-10",
+        "location": "Broadway & 42nd Intersection"
+      },
+      "enabled": true
+    },
+    {
+      "id": "v2x-301",
+      "name": "V2X Hub - 5th Avenue",
+      "type": "v2x",
+      "protocol": "mqtt",
+      "connection": {
+        "broker": "mqtt://v2x.traffic.nyc:1883",
+        "topic": "v2x/manhattan/hub-301",
+        "username": "v2x_client",
+        "password": "v2x_pass"
+      },
+      "metadata": {
+        "coordinates": [40.7731, -73.9712],
+        "coverage": 300,
+        "manufacturer": "Commsignia",
+        "model": "RS-4200",
+        "installDate": "2026-02-01",
+        "location": "5th Avenue & Central Park South"
+      },
+      "enabled": true
+    },
+    {
+      "id": "tls-001",
+      "name": "Broadway & 42nd Traffic Signal",
+      "type": "traffic_light",
+      "protocol": "modbus",
+      "connection": {
+        "modbusHost": "10.0.2.101",
+        "modbusPort": 502,
+        "slaveId": 1,
+        "pollInterval": 2000
+      },
+      "metadata": {
+        "coordinates": [40.7549, -73.984],
+        "manufacturer": "Econolite",
+        "model": "ASC/3-2100",
+        "firmwareVersion": "5.4.2",
+        "installDate": "2024-09-15",
+        "location": "Broadway & 42nd St Intersection"
+      },
+      "enabled": true
+    },
+    {
+      "id": "rad-401",
+      "name": "JFK Approach Radar",
+      "type": "radar",
+      "protocol": "http",
+      "connection": {
+        "endpoint": "http://10.0.3.101:8080/api",
+        "apiKey": "radar_api_key_here",
+        "pollInterval": 1000
+      },
+      "metadata": {
+        "coordinates": [40.6413, -73.7781],
+        "coverage": 800,
+        "manufacturer": "Raytheon",
+        "model": "ASR-11",
+        "installDate": "2025-06-01",
+        "location": "JFK Airport Approach Zone"
+      },
+      "enabled": true
+    }
+  ]
+}

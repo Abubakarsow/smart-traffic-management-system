@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id            String         @id @default(uuid())
+  name          String
+  contactEmail  String
+  users         User[]
+  intersections Intersection[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model User {
+  id           String   @id @default(uuid())
+  tenantId     String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(OPERATOR)
+  tenant       Tenant   @relation(fields: [tenantId], references: [id])
+  incidents    Incident[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  OPERATOR
+  POLICE
+}
+
+model Intersection {
+  id        String     @id @default(uuid())
+  tenantId  String
+  name      String
+  city      String     @default("Default City")
+  region    String     @default("Default Region")
+  latitude  Float
+  longitude Float
+  status    IntStatus  @default(ACTIVE)
+  tenant    Tenant     @relation(fields: [tenantId], references: [id])
+  cameras   Camera[]
+  sensors   Sensor[]
+  signals   Signal[]
+  incidents Incident[]
+  telemetry Telemetry[]
+  alerts    Alert[]
+}
+
+enum IntStatus {
+  ACTIVE
+  MAINTENANCE
+  INACTIVE
+}
+
+model Camera {
+  id             String       @id @default(uuid())
+  intersectionId String
+  rtspUrl        String
+  direction      String
+  isAiEnabled    Boolean      @default(false)
+  intersection   Intersection @relation(fields: [intersectionId], references: [id])
+}
+
+model Sensor {
+  id             String       @id @default(uuid())
+  intersectionId String
+  type           String
+  intersection   Intersection @relation(fields: [intersectionId], references: [id])
+}
+
+model Signal {
+  id             String       @id @default(uuid())
+  intersectionId String
+  currentPhase   String
+  intersection   Intersection @relation(fields: [intersectionId], references: [id])
+}
+
+model Telemetry {
+  id             String       @id @default(uuid())
+  intersectionId String
+  timestamp      DateTime     @default(now())
+  vehicleCount   Int
+  avgSpeed       Float
+  occupancy      Float
+  intersection   Intersection @relation(fields: [intersectionId], references: [id])
+
+  @@index([timestamp])
+}
+
+model Alert {
+  id             String       @id @default(uuid())
+  intersectionId String
+  type           String
+  severity       Severity
+  message        String
+  isResolved     Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  intersection   Intersection @relation(fields: [intersectionId], references: [id])
+}
+
+model Incident {
+  id             String       @id @default(uuid())
+  intersectionId String
+  reportedById   String?
+  type           IncType
+  severity       Severity
+  status         IncStatus    @default(UNVERIFIED)
+  createdAt      DateTime     @default(now())
+  resolvedAt     DateTime?
+  intersection   Intersection @relation(fields: [intersectionId], references: [id])
+  reportedBy     User?        @relation(fields: [reportedById], references: [id])
+}
+
+model V2XMessage {
+  id        String   @id @default(uuid())
+  vehicleId String
+  latitude  Float
+  longitude Float
+  speed     Float
+  heading   Float
+  timestamp DateTime @default(now())
+}
+
+enum IncType {
+  ACCIDENT
+  CONGESTION
+  ROADWORK
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum IncStatus {
+  UNVERIFIED
+  ACTIVE
+  RESOLVED
+}
+

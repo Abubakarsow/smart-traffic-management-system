@@ -1,0 +1,34 @@
+{
+  "name": "iot-manager",
+  "version": "1.0.0",
+  "description": "IoT Device Manager - Handles real cameras, drones, sensors, traffic lights",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mqtt": "^5.3.0",
+    "axios": "^1.6.0",
+    "ws": "^8.14.2",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.11.3",
+    "redis": "^4.6.10",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "zod": "^3.22.4",
+    "rtsp-ffmpeg": "^1.0.0",
+    "node-onvif": "^0.1.10"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.5.1",
+    "@types/ws": "^8.5.8",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.1.6",
+    "jest": "^29.7.0"
+  }
+}

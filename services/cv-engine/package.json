@@ -1,0 +1,9 @@
+{
+  "name": "cv-engine",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python main.py",
+    "start": "python main.py"
+  }
+}

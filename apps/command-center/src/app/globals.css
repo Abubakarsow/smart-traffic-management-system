@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+
+:root {
+  --primary: #007BFF; /* Electric Blue */
+  --primary-foreground: #ffffff;
+  --secondary: #00E0FF; /* Turquoise Glow */
+  --secondary-foreground: #ffffff;
+  --dark-base: #0A0E1A; /* Midnight Navy */
+  --light-accent: #F2F5FA; /* White Smoke */
+  --neutral-text: #333333; /* Graphite Gray */
+  --brand-gradient: linear-gradient(90deg, #007BFF, #00E0FF);
+  --background: #ffffff;
+  --foreground: var(--neutral-text);
+  --card: #F2F5FA;
+  --card-foreground: var(--neutral-text);
+  --border: #dce6f2;
+  --muted: #667085;
+  --surface: #ffffff;
+  --accent: #00E0FF;
+  --accent-foreground: #ffffff;
+  --success: #10b981;
+  --warning: #f59e0b; /* Amber */
+  --destructive: #ef4444; /* Rose */
+}
+
+[data-theme="dark"] {
+  --background: var(--dark-base);
+  --foreground: #F2F5FA;
+  --card: #101827;
+  --card-foreground: #F2F5FA;
+  --border: #223047;
+  --muted: #9aa8bc;
+  --surface: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Theme bridge for legacy Tailwind utility colors in the app. */
+[data-theme="light"] .bg-\[\#020617\],
+[data-theme="light"] .bg-\[\#0f172a\],
+[data-theme="light"] .bg-\[\#0f172a\]\/60,
+[data-theme="light"] .bg-\[\#0f172a\]\/80 {
+  background-color: var(--surface) !important;
+}
+
+[data-theme="light"] .bg-\[\#020617\]\/50,
+[data-theme="light"] .bg-\[\#020617\]\/80,
+[data-theme="light"] .bg-\[\#1e293b\]\/30,
+[data-theme="light"] .bg-\[\#1e293b\]\/50 {
+  background-color: var(--light-accent) !important;
+}
+
+[data-theme="light"] .text-white,
+[data-theme="light"] .text-slate-200,
+[data-theme="light"] .text-slate-300 {
+  color: var(--neutral-text) !important;
+}
+
+[data-theme="light"] .text-slate-400,
+[data-theme="light"] .text-slate-500,
+[data-theme="light"] .text-slate-600 {
+  color: var(--muted) !important;
+}
+
+[data-theme="light"] .border-\[\#1e293b\],
+[data-theme="light"] .border-white\/5,
+[data-theme="light"] .border-white\/10 {
+  border-color: var(--border) !important;
+}
+
+[data-theme="light"] .shadow-black {
+  --tw-shadow-color: rgb(15 23 42 / 0.12) !important;
+}
+
+.brand-gradient {
+  background-image: var(--brand-gradient);
+}
+
+.brand-text-gradient {
+  background-image: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary); 
+}
+
+/* Map specific tweaks */
+.leaflet-container {
+  background: var(--background) !important;
+}
+.leaflet-control-zoom a {
+  background-color: var(--card) !important;
+  color: var(--primary) !important;
+  border-color: var(--border) !important;
+}
+
+/* Scanline animation for CCTV feed */
+@keyframes scanline {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+.leaflet-container img.leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
+  width: auto !important;
+  height: auto !important;
+  display: inline !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.leaflet-tile-pane {
+  opacity: 1 !important;
+}
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-map-pane svg,
+.leaflet-map-pane canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+}
+
+.mobility-theater-fullscreen {
+  width: 100vw;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.mobility-theater-fullscreen .mobility-theater-panel {
+  max-height: calc(100vh - 12rem);
+  overflow-y: auto;
+}
+
+.cctv-video {
+  filter: contrast(1.04) saturate(0.88) brightness(0.96);
+}
+
+.cctv-grain {
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes cctv-alert-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.85; }
+}
+
+.cctv-alert-pulse {
+  animation: cctv-alert-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes cctv-scanline-move {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.cctv-scanline {
+  animation: cctv-scanline-move 4.5s linear infinite;
+}
+
+.leaflet-control-scale {
+  background: rgba(0, 0, 0, 0.72) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 10px !important;
+  padding: 4px 8px !important;
+}
